@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration | BASIS Students' Forum BUBT Chapter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #080b12;
+            --surface-color: rgba(17, 17, 17, 0.6);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-primary: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary-accent: #06b6d4;
+            --secondary-accent: #a855f7;
+            --input-bg: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(8, 11, 18, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-brand img {
+            height: 35px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 3rem 1rem;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .header-left h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-left p {
+            color: var(--text-muted);
+        }
+
+        .fee-badge {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(168, 85, 247, 0.2));
+            border: 1px solid rgba(6, 182, 212, 0.5);
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            color: var(--primary-accent);
+            white-space: nowrap;
+        }
+
+        .form-section {
+            background: var(--surface-color);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        input, select {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-accent);
+            background: rgba(6, 182, 212, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .terms input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 3px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            color: white;
+            border: none;
+            padding: 1.25rem;
+            border-radius: 9999px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(6, 182, 212, 0.4);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <img src="basis bubt white logo.png" alt="BSF BUBT Logo">
+        </a>
+        <div class="nav-links">
+            <a href="index.html"><i class="fa-solid fa-house" style="font-size: 0.9rem;"></i> Home</a>
+            <a href="#"><i class="fa-solid fa-bullseye" style="font-size: 0.9rem;"></i> Mission</a>
+            <a href="#"><i class="fa-solid fa-award" style="font-size: 0.9rem;"></i> Benefits</a>
+        </div>
+        <div>
+            <a href="form.html" class="btn" style="background-color: white; color: black; font-weight: 600; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; display: inline-block;">Join Now</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div style="width: 100%; display: flex; align-items: center; justify-content: flex-start; margin-top: 5rem; margin-bottom: 2rem;">
+            <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 0.5rem 1rem; border-radius: 9999px; font-size: 0.85rem; color: #94a3b8; display: flex; align-items: center; gap: 0.5rem;">
+                <a href="index.html" style="color: #94a3b8; text-decoration: none;"><i class="fa-solid fa-house"></i> Home</a>
+                <i class="fa-solid fa-chevron-right" style="font-size: 0.6rem; opacity: 0.5;"></i>
+                <span style="color: white; font-weight: 600;">Join Now</span>
+            </div>
+        </div>
+        
+        <div class="header">
+            <div class="header-left">
+                <h1>Join BSF BUBT</h1>
+                <p>Register as a member of BASIS Students' Forum BUBT Chapter</p>
+            </div>
+            <div class="fee-badge">
+                Registration Fee: 150 BDT
+            </div>
+        </div>
+
+        <form action="#" method="POST">
+            <!-- Section 01 -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="section-number">01</span>
+                    <h2>Personal Information</h2>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="e.g. Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" placeholder="01XXXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="email@domain.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Home District</label>
+                        <select required>
+                            <option value="">Select District</option>
+                            <option value="dhaka">Dhaka</option>
+                            <option value="chattogram">Chattogram</option>
+                            <option value="sylhet">Sylhet</option>
+                            <option value="rajshahi">Rajshahi</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Blood Group</label>
+                        <select required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 02 -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="section-number">02</span>
+                    <h2>Academic Information</h2>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>University/Institute</label>
+                        <select required>
+                            <option value="BUBT">Bangladesh University of Business and Technology (BUBT)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Department/Discipline</label>
+                        <input type="text" placeholder="e.g. CSE" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Semester</label>
+                        <input type="text" placeholder="e.g. 3rd / Spring '24" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Student ID</label>
+                        <input type="text" placeholder="e.g. 2124..." required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 03 -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="section-number">03</span>
+                    <h2>Document Uploads</h2>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Student ID Card (Front)</label>
+                        <div class="upload-area">
+                            <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                            <p style="color: white; font-weight: 500; margin-bottom: 5px;">Click to upload</p>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">Max size: 2MB (JPG/PNG)</p>
+                            <input type="file" style="display: none;" accept="image/*">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Profile Photo (Square)</label>
+                        <div class="upload-area">
+                            <i class="fa-solid fa-user-circle upload-icon"></i>
+                            <p style="color: white; font-weight: 500; margin-bottom: 5px;">Click to upload</p>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">Max size: 2MB (JPG/PNG)</p>
+                            <input type="file" style="display: none;" accept="image/*">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">I confirm that all information provided is accurate and authentic. I understand that the registration fee of 150 BDT is non-refundable and agree to the terms and conditions of BASIS Students' Forum.</label>
+            </div>
+
+            <button type="submit" class="submit-btn">PROCEED TO PAYMENT &nbsp;<i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+    </div>
+
+</body>
+</html>
